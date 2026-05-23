@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Pets</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="logo">🐾 PetLife 360</div>
+
+<div class="nav-links">
+<a href="/dashboard">Dashboard</a>
+<a href="/pets">My Pets</a>
+<a href="/logout">Logout</a>
+</div>
+</nav>
+
+
+
+<section class="section">
+
+<h2 class="text-center">Your Pets</h2>
+
+ <div class="card">
+<form method="post" action="/pets/add">
+
+<input type="text" name="name" placeholder="Pet Name" required>
+
+<input type="text" name="species" placeholder="dog / cat / bird" required>
+
+<input type="number" name="age" placeholder="Age" required>
+
+<button class="btn">Add Pet</button>
+
+</form>
+</div>
+
+<div class="pet-grid">
+
+<div th:each="pet : ${pets}" class="pet-card">
+
+<div class="pet-image">
+    <img th:src="${pet.imagePath}" th:alt="${pet.name}">
+</div>
+
+<div class="pet-info">
+
+<h3 th:text="${pet.name}"></h3>
+
+<p th:text="${pet.species}"></p>
+
+<p th:text="'Age: ' + ${pet.age}"></p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+</body>
+</html>
